@@ -1,0 +1,168 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+  /* Palette: Niccolò Miranda Paper Portfolio (OKLCH perceptually calibrated) */
+  --surface-paper: oklch(0.795 0.015 72);       /* #C5BEB4 aged newsprint */
+  --surface-vellum: oklch(0.835 0.014 72);      /* #D3CCC2 subtle elevated sheet */
+  --surface-linen: oklch(0.752 0.015 72);       /* #B8AFA4 pressed border tint */
+  --ink-primary: oklch(0.195 0.005 75);         /* #1B1B19 carbon printer's ink */
+  --ink-muted: oklch(0.365 0.008 75);           /* #46433E secondary editorial ink */
+  --accent-vermilion: oklch(0.475 0.168 30);    /* #B4361A rust/vermilion stamp */
+  --accent-vermilion-hover: oklch(0.415 0.168 30);
+  --rule-ink: color-mix(in oklch, var(--ink-primary) 26%, transparent);
+  --rule-ink-strong: color-mix(in oklch, var(--ink-primary) 72%, transparent);
+
+  /* Constrained Spacing Scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+
+  /* Constrained Radius Scale (3 values only) */
+  --radius-sharp: 0px;
+  --radius-stamp: 2px;
+  --radius-oval: 9999px;
+
+  /* Motion */
+  --ease-press: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+@theme inline {
+  --font-display: var(--font-antonio), "Arial Narrow", sans-serif;
+  --font-serif: var(--font-lora), Georgia, serif;
+  --font-mono: var(--font-ibm-plex-mono), monospace;
+  --font-blackletter: var(--font-blackletter), Georgia, serif;
+
+  --color-paper: var(--surface-paper);
+  --color-vellum: var(--surface-vellum);
+  --color-linen: var(--surface-linen);
+  --color-ink: var(--ink-primary);
+  --color-ink-muted: var(--ink-muted);
+  --color-vermilion: var(--accent-vermilion);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--surface-paper);
+  color: var(--ink-primary);
+}
+
+body {
+  background-color: var(--surface-paper);
+  color: var(--ink-primary);
+  font-family: var(--font-lora), Georgia, serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Tactile Subtle Newsprint Fiber Texture */
+.paper-grain {
+  background-image:
+    radial-gradient(color-mix(in oklch, var(--ink-primary) 4%, transparent) 1px, transparent 0),
+    radial-gradient(color-mix(in oklch, var(--surface-vellum) 32%, transparent) 1px, transparent 0);
+  background-size: 24px 24px, 31px 31px;
+  background-position: 0 0, 12px 15px;
+}
+
+/* Editorial Drop Cap (Miranda Broadsheet style) */
+.editorial-dropcap::first-letter {
+  font-family: var(--font-antonio), sans-serif;
+  float: left;
+  font-size: 4.5rem;
+  line-height: 0.82;
+  padding: 0.28rem 0.6rem 0.32rem 0.5rem;
+  margin-right: 0.65rem;
+  margin-top: 0.2rem;
+  background-color: var(--ink-primary);
+  color: var(--surface-paper);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Broadsheet Marquee Ribbon */
+@keyframes broadsheet-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: broadsheet-marquee 24s linear infinite;
+  will-change: transform;
+}
+
+.marquee-container:hover .marquee-track,
+.marquee-container:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Subtle Postmark Slow Rotation */
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.stamp-spin {
+  animation: slow-spin 28s linear infinite;
+}
+
+/* Accessible Focus Ring */
+:focus-visible {
+  outline: 2px solid var(--accent-vermilion);
+  outline-offset: 2px;
+}
+
+/* Reduced Motion Guard */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track,
+  .stamp-spin {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Clean Print Resume Output */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 11pt !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  #resume {
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+}
