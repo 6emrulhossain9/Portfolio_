@@ -1,4 +1,4 @@
-export type ProjectCategory = 'Vibe Coded' | 'Web & Desktop' | 'Security';
+export type ProjectCategory = 'Web Apps' | 'Systems' | 'Security';
 
 export interface ProjectItem {
   id: string;
@@ -10,7 +10,7 @@ export interface ProjectItem {
   repoUrl?: string;
   liveUrl?: string;
   badge?: string;
-  imageKey?: 'findfriend' | 'nub' | 'voting' | 'game' | 'ticket' | 'security';
+  imageSrc: string;
   isUserAdded?: boolean;
 }
 
@@ -87,79 +87,62 @@ export const PROFILE = {
   instagram: 'https://www.instagram.com/6emrulhossain9/',
   twitter: 'https://x.com/6emrulhossain9',
   tryhackmeRank: 'TryHackMe Top 5%',
-  degreeShort: 'BSc CSE · Expected Aug 2027',
+  degreeShort: 'BSc CSE · Aug 2027',
   editorialLead:
-    'Computer Science Engineering undergraduate in Dhaka focused on cybersecurity, cloud infrastructure, and AI-assisted web development. Builds practical software through rapid prototyping, rigorous debugging, and hands-on security labs.',
+    'Dhaka-based Computer Science undergraduate focused on Cybersecurity, Cloud Infrastructure & Modern Web Apps.',
 } as const;
 
 export const INITIAL_PROJECTS: ProjectItem[] = [
   {
-    id: 'findfriend-app',
-    title: 'FindFriend',
-    category: 'Vibe Coded',
-    year: 'Nov 2026',
-    summary:
-      'Live TypeScript web application built and deployed with AI-assisted prototyping.',
-    stack: ['TypeScript', 'Next.js', 'Vercel'],
-    liveUrl: 'https://findfriend-seven.vercel.app',
-    repoUrl: 'https://github.com/6emrulhossain9/FINDFRIEND',
+    id: 'aster-app',
+    title: 'Aster',
+    category: 'Web Apps',
+    year: '2026',
+    summary: 'Your people, in orbit.',
+    stack: ['Cloudflare Workers', 'TypeScript', 'Web'],
+    liveUrl: 'https://aster.knowfriend.workers.dev/',
     badge: 'NEW',
-    imageKey: 'findfriend',
+    imageSrc: '/projects/aster-home.png',
   },
   {
-    id: 'nub-pages',
-    title: 'NUB Pages',
-    category: 'Vibe Coded',
-    year: 'Nov 2026',
-    summary:
-      'Public web showcase built for the Northern University Bangladesh campus website.',
-    stack: ['HTML', 'CSS', 'GitHub Pages'],
-    repoUrl: 'https://github.com/6emrulhossain9/NUB-pages',
+    id: 'quietpages-app',
+    title: 'QuietPages',
+    category: 'Web Apps',
+    year: '2026',
+    summary: 'Personal daybook journal, anywhere.',
+    stack: ['Next.js', 'TypeScript', 'Web'],
+    liveUrl: 'https://quietpages.ai.studio',
     badge: 'NEW',
-    imageKey: 'nub',
+    imageSrc: '/projects/quietpages-home.png',
   },
   {
     id: 'online-voting-system',
     title: 'University Voting',
-    category: 'Web & Desktop',
-    year: 'Oct 2025',
-    summary:
-      'Browser-based election platform managing voter participation, candidates, and vote tallying.',
+    category: 'Systems',
+    year: '2025',
+    summary: 'University election & ballot platform.',
     stack: ['PHP', 'JavaScript', 'HTML', 'CSS'],
     repoUrl: 'https://github.com/6emrulhossain9/OnlineVoting',
-    imageKey: 'voting',
-  },
-  {
-    id: '2d-opengl-game',
-    title: '2D OpenGL Game',
-    category: 'Web & Desktop',
-    year: 'Aug 2026',
-    summary:
-      'Interactive 2D graphics game engineered in C++ with OpenGL rendering.',
-    stack: ['C++', 'OpenGL'],
-    repoUrl: 'https://github.com/6emrulhossain9/2D_OpenGL-Game',
-    imageKey: 'game',
+    imageSrc: '/projects/voting-home.png',
   },
   {
     id: 'bus-ticket-system',
     title: 'Bus Ticket System',
-    category: 'Web & Desktop',
-    year: 'May 2025',
-    summary:
-      'File-backed ticketing and reservation tool written in C for university coursework.',
+    category: 'Systems',
+    year: '2025',
+    summary: 'File-backed CLI seat reservation.',
     stack: ['C', 'File Handling', 'CLI'],
-    imageKey: 'ticket',
+    imageSrc: '/projects/ticket-home.png',
   },
   {
     id: 'tryhackme-security-labs',
-    title: 'Security Lab Briefs',
+    title: 'Security Labs',
     category: 'Security',
-    year: '2024 – 2026',
-    summary:
-      'XOR cipher recovery (W1seGuy), Linux privilege escalation (Pickle Rick, Neighbour), and OWASP Top 10.',
+    year: '2026',
+    summary: 'XOR recovery, Linux privesc & OWASP.',
     stack: ['Python', 'CyberChef', 'Burp Suite', 'Nmap'],
     badge: 'TOP 5%',
-    imageKey: 'security',
+    imageSrc: '/projects/security-home.png',
   },
 ];
 
@@ -167,47 +150,43 @@ export const ACHIEVEMENT_METRICS = [
   { overline: 'TryHackMe Rank', label: 'Top Profile', value: '5%' },
   { overline: 'Certifications', label: 'Earned', value: '12' },
   { overline: 'GitHub Repos', label: 'Public', value: '17' },
-  { overline: 'CAD Design', label: 'Months', value: '13' },
+  { overline: 'Experience', label: 'Years Active', value: '1+' },
 ] as const;
 
 export const DECK_CARDS: DeckCardItem[] = [
   {
     id: 'card-thm-xor',
-    quote:
-      '“Recovered a weak XOR cipher key in W1seGuy through known-plaintext reasoning, Python scripting, and CyberChef analysis.”',
-    title: 'W1seGuy Cryptanalysis',
-    subtitle: 'TryHackMe · Top 5% Profile',
-    tag: 'LAB 01',
+    quote: '“W1seGuy XOR cipher key recovery via Python & CyberChef.”',
+    title: 'Cryptanalysis',
+    subtitle: 'TryHackMe · Top 5%',
+    tag: '01',
   },
   {
     id: 'card-thm-privesc',
-    quote:
-      '“Executed end-to-end Linux enumeration, web exploitation, and privilege escalation across Neighbour, Pickle Rick, and MD2PDF.”',
-    title: 'Linux & OWASP Labs',
-    subtitle: 'TryHackMe · PortSwigger · DVWA',
-    tag: 'LAB 02',
+    quote: '“Linux enumeration, web exploitation & privilege escalation.”',
+    title: 'AppSec & Labs',
+    subtitle: 'TryHackMe · PortSwigger',
+    tag: '02',
   },
   {
     id: 'card-aws-cloud',
-    quote:
-      '“Structured hands-on self-study covering AWS CloudWatch, CloudTrail, AWS Config, Docker, Linux administration, and SOC workflows.”',
+    quote: '“AWS CloudWatch, CloudTrail, AWS Config, Docker & SOC.”',
     title: 'Cloud & DevSecOps',
-    subtitle: 'AWS · LetsDefend · Network+',
-    tag: 'LAB 03',
+    subtitle: 'AWS · LetsDefend',
+    tag: '03',
   },
   {
     id: 'card-reference',
-    quote:
-      '“Operated CAD production pipelines independently for 13 months with consistent accuracy, punctuality, and zero missed schedules.”',
+    quote: '“Independent delivery, strict accuracy, zero missed schedules.”',
     title: 'Siam Parvez',
-    subtitle: 'Managing Director, LevelUP Service Ltd.',
-    tag: 'REF 04',
+    subtitle: 'MD, LevelUP Service Ltd.',
+    tag: '04',
   },
 ];
 
 export const UNIFIED_RESUME = {
   summary:
-    'Final-year Computer Science Engineering undergraduate (Northern University Bangladesh, expected Aug 2027). Combines cybersecurity analysis, AWS cloud & Linux administration, CAD production discipline, and AI-assisted full-stack prototyping.',
+    'BSc Computer Science Engineering undergraduate (Northern University Bangladesh, Aug 2027) — Cybersecurity, Cloud Infrastructure, Linux Administration & Web Software.',
   skillGroups: [
     {
       label: 'Security & VAPT',
@@ -257,7 +236,7 @@ export const UNIFIED_RESUME = {
       ],
     },
     {
-      label: 'Engineering & Vibe Coding',
+      label: 'Software & Prototyping',
       domain: 'Engineering',
       items: [
         'Python',
@@ -266,7 +245,7 @@ export const UNIFIED_RESUME = {
         'JavaScript / TypeScript',
         'HTML / CSS',
         'Assembly',
-        'Claude Code / Codex',
+        'AI-Assisted Builds',
         'Testing & Debugging',
       ],
     },
@@ -277,23 +256,23 @@ export const UNIFIED_RESUME = {
         'Bangla & English',
         'CAD Production',
         'Customer Support',
-        'Technical Troubleshooting',
+        'Troubleshooting',
         'Remote Collaboration',
       ],
     },
   ] as SkillGroup[],
   experience: [
     {
-      role: 'Graphics Designer (Rhinestone Designer)',
+      role: 'Graphics Designer (Rhinestone)',
       organization: 'LevelUP Service Ltd. · IT Services',
       period: 'Jun 2025 – Jul 2026',
-      note: 'Operated CAD software for 13 months delivering accurate production files on schedule.',
+      note: 'CAD design files · 13 months · On-schedule production.',
     },
     {
       role: 'Citizen Science Volunteer',
       organization: 'Zooniverse · Remote',
       period: 'Jul 2025 – Present',
-      note: 'Classify observational datasets for astrophysics, planetary science, and wildlife research.',
+      note: 'Astrophysics, planetary science & wildlife datasets.',
     },
   ] as ExperienceItem[],
   practice: [
@@ -301,29 +280,29 @@ export const UNIFIED_RESUME = {
       title: 'TryHackMe Hands-On Labs (Top 5%)',
       period: 'Nov 2024 – Present',
       highlights: [
-        'W1seGuy: Recovered weak XOR key using Python and CyberChef.',
-        'Neighbour & Pickle Rick: Linux enumeration, exploitation, and privilege escalation.',
-        'MD2PDF, Google Dorking & OWASP Top 10 2025 design flaws.',
+        'W1seGuy — XOR key recovery (Python, CyberChef).',
+        'Neighbour & Pickle Rick — Linux enumeration & privesc.',
+        'MD2PDF, Google Dorking & OWASP Top 10 2025.',
       ],
     },
     {
       title: 'Cloud Security, SOC & Web Labs',
       period: '2025 – 2026',
       highlights: [
-        'Self-study: AWS CloudWatch, CloudTrail, AWS Config, and Network+ fundamentals.',
-        'Active practice on LetsDefend (SOC), PortSwigger Academy, and DVWA.',
+        'AWS CloudWatch, CloudTrail, AWS Config & Network+.',
+        'LetsDefend SOC, PortSwigger Academy & DVWA.',
       ],
     },
   ] as PracticeItem[],
   education: [
     {
       institution: 'Northern University Bangladesh',
-      degree: 'BSc in Computer Science Engineering',
-      period: 'Sep 2023 – Aug 2027 (Expected)',
+      degree: 'BSc, Computer Science Engineering',
+      period: 'Sep 2023 – Aug 2027',
     },
     {
       institution: 'Bera Govt. College',
-      degree: 'Higher Secondary Certificate (HSC), Science',
+      degree: 'HSC, Science',
       period: '2020 – 2022',
     },
   ] as EducationItem[],

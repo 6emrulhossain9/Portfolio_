@@ -50,8 +50,8 @@ export function validateNewProjectInput(
     errors.title = 'Enter a project title (at least 2 characters).';
   }
 
-  if (summary.length < 8) {
-    errors.summary = 'Add a brief one-line description.';
+  if (summary.length < 4) {
+    errors.summary = 'Add a short tagline.';
   }
 
   if (stack.length === 0) {
@@ -89,7 +89,8 @@ export function validateNewProjectInput(
       stack,
       liveUrl: liveCheck.normalized || undefined,
       repoUrl: repoCheck.normalized || undefined,
-      badge: draft.category === 'Vibe Coded' ? 'VIBE' : undefined,
+      badge: draft.category === 'Web Apps' ? 'NEW' : undefined,
+      imageSrc: '/projects/aster-home.png',
       isUserAdded: true,
     },
   };

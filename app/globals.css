@@ -63,13 +63,26 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Tactile Subtle Newsprint Fiber Texture */
+/* Authentic Seamless Fibrous Aged-Newsprint Texture (Niccolò Miranda Paper) */
 .paper-grain {
-  background-image:
-    radial-gradient(color-mix(in oklch, var(--ink-primary) 4%, transparent) 1px, transparent 0),
-    radial-gradient(color-mix(in oklch, var(--surface-vellum) 32%, transparent) 1px, transparent 0);
-  background-size: 24px 24px, 31px 31px;
-  background-position: 0 0, 12px 15px;
+  background-color: var(--surface-paper);
+  background-image: url("/textures/paper-sheet.png");
+  background-repeat: repeat;
+  background-size: 512px 512px;
+  background-attachment: scroll;
+}
+
+/* Vertical Rotated Editorial Book-Spine Typography (Miranda /work) */
+.writing-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* Vintage Perforated Postage Stamp Border */
+.postage-stamp {
+  background-color: var(--surface-vellum);
+  background-image: radial-gradient(circle at 0 50%, var(--surface-paper) 3.5px, transparent 4px);
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--ink-primary) 24%, transparent);
 }
 
 /* Editorial Drop Cap (Miranda Broadsheet style) */
@@ -154,6 +167,7 @@ body {
   }
   body {
     background: #ffffff !important;
+    background-image: none !important;
     color: #111111 !important;
     font-size: 11pt !important;
   }

@@ -70,7 +70,7 @@ export function PhotographySection() {
       const newFrame: PhotoItem = {
         id: `upload-${Date.now()}`,
         title: baseTitle || 'Captured Frame',
-        location: 'Personal Archive',
+        location: 'Archive',
         year: '2026',
         exif: 'Original Capture',
         aspect: 'landscape',
@@ -85,21 +85,20 @@ export function PhotographySection() {
   const activePhoto = activeIndex !== null ? photos[activeIndex] : null;
 
   return (
-    <section
-      id="photography"
-      className="no-print border-b border-ink/25 py-14 sm:py-20"
-    >
+    <section id="photography" className="no-print py-10 sm:py-14">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
-        {/* Section Header */}
-        <div className="flex flex-col gap-6 border-b border-ink/25 pb-8 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted">
-              03 · Hobby &amp; Visual Journal
-            </p>
-            <h2 className="mt-2 font-display text-[clamp(3.2rem,8.5vw,7.5rem)] font-bold uppercase leading-[0.86] tracking-tight text-ink">
-              Photography
-            </h2>
-          </div>
+        {/* Giant Reverse-Ink Banner */}
+        <div className="bg-ink px-4 pt-5 pb-3 sm:px-8 sm:pt-7 sm:pb-5">
+          <h1 className="font-display text-[clamp(3.2rem,12.4vw,11.6rem)] font-bold uppercase leading-[0.82] tracking-[-0.025em] text-paper text-center">
+            Photography
+          </h1>
+        </div>
+
+        {/* Minimal Action Bar */}
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-ink/30 py-6">
+          <span className="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted tabular-nums">
+            {String(photos.length).padStart(2, '0')} Frames
+          </span>
 
           <div className="flex flex-col items-start gap-2 sm:items-end">
             <div className="flex flex-wrap items-center gap-3">
@@ -181,7 +180,7 @@ export function PhotographySection() {
                   ) : null}
                 </button>
 
-                <figcaption className="mt-3 flex flex-wrap items-baseline justify-between gap-2 border-b border-ink/15 pb-3">
+                <figcaption className="mt-3 flex flex-wrap items-baseline justify-between gap-2 border-b border-ink/20 pb-3">
                   <div className="flex items-baseline gap-2.5">
                     <span className="font-mono text-xs text-vermilion tabular-nums">
                       {formatFigureNumber(index)}

@@ -13,10 +13,11 @@ import {
   matchesResumeFocus,
   validateNewProjectInput,
 } from './portfolio-logic';
-import { INITIAL_PROJECTS, UNIFIED_RESUME } from './portfolio-data';
+import { ACHIEVEMENT_METRICS, INITIAL_PROJECTS, UNIFIED_RESUME } from './portfolio-data';
 
 test('validateExternalUrl allows https URLs and rejects javascript/data/http schemes', () => {
-  assert.equal(validateExternalUrl('https://github.com/6emrulhossain9').valid, true);
+  assert.equal(validateExternalUrl('https://aster.knowfriend.workers.dev/').valid, true);
+  assert.equal(validateExternalUrl('https://quietpages.ai.studio').valid, true);
   assert.equal(validateExternalUrl('').valid, true);
 
   assert.equal(validateExternalUrl('javascript:alert(1)').valid, false);
@@ -50,25 +51,31 @@ test('sanitizeText strips control characters and caps length', () => {
   assert.equal(sanitizeText('  Hello\u0000\nWorld  ', 10), 'Hello Worl');
 });
 
-test('filterProjects filters accurately by category', () => {
+test('filterProjects includes Aster and QuietPages and excludes removed projects', () => {
   const all = filterProjects(INITIAL_PROJECTS, 'All');
   assert.equal(all.length, INITIAL_PROJECTS.length);
 
-  const vibe = filterProjects(INITIAL_PROJECTS, 'Vibe Coded');
-  assert.equal(vibe.length, 2);
-  assert.equal(vibe[0].id, 'findfriend-app');
-  assert.equal(
-    INITIAL_PROJECTS.some((item) => item.title.toLowerCase().includes('shape')),
-    false
-  );
+  const webApps = filterProjects(INITIAL_PROJECTS, 'Web Apps');
+  assert.equal(webApps.length, 2);
+  assert.equal(webApps[0].title, 'Aster');
+  assert.equal(webApps[0].liveUrl, 'https://aster.knowfriend.workers.dev/');
+  assert.equal(webApps[1].title, 'QuietPages');
+  assert.equal(webApps[1].liveUrl, 'https://quietpages.ai.studio');
+
+  const titles = INITIAL_PROJECTS.map((item) => item.title.toLowerCase());
+  assert.equal(titles.some((t) => t.includes('findfriend')), false);
+  assert.equal(titles.some((t) => t.includes('nub')), false);
+  assert.equal(titles.some((t) => t.includes('opengl')), false);
+  assert.equal(INITIAL_PROJECTS.every((item) => item.imageSrc.startsWith('/projects/')), true);
+  assert.equal(ACHIEVEMENT_METRICS[3].overline, 'Experience');
 });
 
-test('validateNewProjectInput rejects unsafe URLs and accepts clean vibe-coded projects', () => {
+test('validateNewProjectInput rejects unsafe URLs and accepts clean web projects', () => {
   const bad = validateNewProjectInput({
     title: 'Test App',
-    category: 'Vibe Coded',
+    category: 'Web Apps',
     year: '2026',
-    summary: 'Interactive web utility.',
+    summary: 'Web utility.',
     stackText: 'Next.js, TypeScript',
     liveUrl: 'javascript:alert(1)',
     repoUrl: '',
@@ -78,9 +85,9 @@ test('validateNewProjectInput rejects unsafe URLs and accepts clean vibe-coded p
 
   const good = validateNewProjectInput({
     title: 'Cipher Lab',
-    category: 'Vibe Coded',
+    category: 'Web Apps',
     year: '2026',
-    summary: 'Browser-based XOR and hash inspector built with AI assistance.',
+    summary: 'Browser XOR inspector.',
     stackText: 'Next.js, TypeScript, Tailwind',
     liveUrl: 'https://cipher-lab.example.com',
     repoUrl: 'https://github.com/6emrulhossain9/cipher-lab',
@@ -88,7 +95,7 @@ test('validateNewProjectInput rejects unsafe URLs and accepts clean vibe-coded p
   assert.equal(good.ok, true);
   assert.equal(good.project?.title, 'Cipher Lab');
   assert.equal(good.project?.stack.length, 3);
-  assert.equal(good.project?.badge, 'VIBE');
+  assert.equal(good.project?.badge, 'NEW');
 });
 
 test('matchesResumeFocus and formatFigureNumber behave deterministically', () => {

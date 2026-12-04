@@ -5,6 +5,9 @@ import {
   Lora,
   UnifrakturMaguntia,
 } from 'next/font/google';
+import { PaperTransitionProvider } from '@/components/PaperTransitionContext';
+import { BroadsheetHeader } from '@/components/BroadsheetHeader';
+import { SiteFooter } from '@/components/SiteFooter';
 import './globals.css';
 
 const antonio = Antonio({
@@ -39,18 +42,18 @@ const unifraktur = UnifrakturMaguntia({
 export const metadata: Metadata = {
   title: 'Md. Emrul Hossain — The Paper Portfolio',
   description:
-    'Broadsheet paper portfolio of Md. Emrul Hossain: unified resume, vibe-coded web projects, cybersecurity practice, and documentary photography.',
+    'The Paper Portfolio of Md. Emrul Hossain: web projects, unified resume, cybersecurity practice, and documentary photography.',
   openGraph: {
     title: 'Md. Emrul Hossain — The Paper Portfolio',
     description:
-      'Broadsheet paper portfolio of Md. Emrul Hossain: unified resume, vibe-coded web projects, cybersecurity practice, and documentary photography.',
+      'The Paper Portfolio of Md. Emrul Hossain: web projects, unified resume, cybersecurity practice, and documentary photography.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Md. Emrul Hossain — The Paper Portfolio',
     description:
-      'Broadsheet paper portfolio of Md. Emrul Hossain: unified resume, vibe-coded web projects, cybersecurity practice, and documentary photography.',
+      'The Paper Portfolio of Md. Emrul Hossain: web projects, unified resume, cybersecurity practice, and documentary photography.',
   },
 };
 
@@ -68,7 +71,11 @@ export default function RootLayout({
         suppressHydrationWarning
         className="paper-grain min-h-screen bg-paper text-ink antialiased selection:bg-ink selection:text-paper"
       >
-        {children}
+        <PaperTransitionProvider>
+          <BroadsheetHeader />
+          <main className="flex-1">{children}</main>
+          <SiteFooter />
+        </PaperTransitionProvider>
       </body>
     </html>
   );

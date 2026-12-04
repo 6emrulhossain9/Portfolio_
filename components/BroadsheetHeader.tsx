@@ -1,17 +1,19 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { X } from 'lucide-react';
 import { PROFILE } from '@/lib/portfolio-data';
 import { safeHref } from '@/lib/security';
+import { PaperLink, usePaperTransition } from '@/components/PaperTransitionContext';
 
 const OVERLAY_LINKS = [
-  { id: 'top', label: 'Index', href: '#top' },
-  { id: 'projects', label: 'Work', href: '#projects' },
-  { id: 'resume', label: 'Resume', href: '#resume' },
-  { id: 'photography', label: 'Hobby', href: '#photography' },
-  { id: 'contact', label: 'Contact', href: '#contact' },
+  { id: 'index', label: 'Index', href: '/' },
+  { id: 'work', label: 'Work', href: '/work' },
+  { id: 'resume', label: 'Resume', href: '/resume' },
+  { id: 'hobby', label: 'Hobby', href: '/hobby' },
+  { id: 'contact', label: 'Contact', href: '/contact' },
 ] as const;
 
 const MENU_SOCIALS = [
@@ -22,9 +24,10 @@ const MENU_SOCIALS = [
 ] as const;
 
 export function BroadsheetHeader() {
+  const pathname = usePathname();
+  const { navigateWithTear } = usePaperTransition();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeId, setActiveId] = useState<string>('top');
-  const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [hoveredHref, setHoveredHref] = useState<string | null>(null);
   const prefersReduced = useReducedMotion();
 
   useEffect(() => {
@@ -44,35 +47,28 @@ export function BroadsheetHeader() {
     };
   }, [menuOpen]);
 
-  const handleNavigate = (id: string, href: string) => {
-    setActiveId(id);
+  const handleSelectRoute = (href: string) => {
     setMenuOpen(false);
-    const target = document.querySelector(href);
-    if (target) {
-      target.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
-    }
+    setHoveredHref(null);
+    navigateWithTear(href);
   };
 
   return (
     <>
-      {/* 1:1 Miranda Minimalist Top Bar: Location | Blackletter Masthead | 2-Line Menu */}
+      {/* 1:1 Miranda Minimal Top Bar: Location | Blackletter Masthead | 2-Line Menu */}
       <header className="no-print sticky top-0 z-40 border-b border-ink/30 bg-paper/95 backdrop-blur-[2px]">
         <div className="mx-auto grid h-16 max-w-[1440px] grid-cols-3 items-center px-5 sm:px-8">
-          {/* Left: Location */}
           <span className="font-serif text-xs tracking-wide text-ink/85 whitespace-nowrap sm:text-sm">
             {PROFILE.location}
           </span>
 
-          {/* Center: Iconic Blackletter Masthead */}
-          <a
-            href="#top"
-            onClick={() => setActiveId('top')}
+          <PaperLink
+            href="/"
             className="justify-self-center font-blackletter text-xl tracking-normal text-ink whitespace-nowrap transition-opacity hover:opacity-75 sm:text-2xl"
           >
             {PROFILE.mastheadTitle}
-          </a>
+          </PaperLink>
 
-          {/* Right: 2-Line Hamburger Trigger (all nav hidden inside menu overlay) */}
           <div className="justify-self-end">
             <button
               type="button"
@@ -100,7 +96,7 @@ export function BroadsheetHeader() {
             initial={prefersReduced ? { opacity: 0 } : { y: '-100%' }}
             animate={prefersReduced ? { opacity: 1 } : { y: '0%' }}
             exit={prefersReduced ? { opacity: 0 } : { y: '-100%' }}
-            transition={{ duration: 0.52, ease: [0.76, 0, 0.24, 1] }}
+            transition={{ duration: 0.48, ease: [0.76, 0, 0.24, 1] }}
             className="no-print fixed inset-0 z-50 flex flex-col justify-between bg-ink text-paper"
           >
             {/* Overlay Top Bar */}
@@ -127,18 +123,20 @@ export function BroadsheetHeader() {
               className="flex flex-1 flex-col items-center justify-center gap-1 px-6 sm:gap-2"
             >
               {OVERLAY_LINKS.map((item, idx) => {
+                const isActive =
+                  item.href === '/'
+                    ? pathname === '/'
+                    : pathname.startsWith(item.href);
                 const isStruck =
-                  hoveredId !== null
-                    ? hoveredId === item.id
-                    : activeId === item.id;
+                  hoveredHref !== null ? hoveredHref === item.href : isActive;
                 return (
                   <motion.div
                     key={item.id}
-                    initial={prefersReduced ? false : { opacity: 0, y: 26 }}
+                    initial={prefersReduced ? false : { opacity: 0, y: 24 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{
-                      delay: prefersReduced ? 0 : 0.14 + idx * 0.055,
-                      duration: 0.42,
+                      delay: prefersReduced ? 0 : 0.12 + idx * 0.05,
+                      duration: 0.4,
                       ease: [0.16, 1, 0.3, 1],
                     }}
                   >
@@ -146,13 +144,14 @@ export function BroadsheetHeader() {
                       href={item.href}
                       onClick={(e) => {
                         e.preventDefault();
-                        handleNavigate(item.id, item.href);
+                        handleSelectRoute(item.href);
                       }}
-                      onMouseEnter={() => setHoveredId(item.id)}
-                      onMouseLeave={() => setHoveredId(null)}
-                      onFocus={() => setHoveredId(item.id)}
-                      onBlur={() => setHoveredId(null)}
-                      className="relative inline-block px-3 py-0.5 font-display text-[clamp(3.6rem,10.5vh,7.6rem)] font-bold uppercase leading-[0.86] tracking-[-0.02em] text-paper transition-opacity duration-150 hover:opacity-100"
+                      onMouseEnter={() => setHoveredHref(item.href)}
+                      onMouseLeave={() => setHoveredHref(null)}
+                      onFocus={() => setHoveredHref(item.href)}
+                      onBlur={() => setHoveredHref(null)}
+                      aria-current={isActive ? 'page' : undefined}
+                      className="relative inline-block px-3 py-0.5 font-display text-[clamp(3.4rem,10vh,7.4rem)] font-bold uppercase leading-[0.86] tracking-[-0.02em] text-paper transition-opacity duration-150 hover:opacity-100"
                     >
                       <span>{item.label}</span>
                       <motion.span
@@ -168,7 +167,7 @@ export function BroadsheetHeader() {
               })}
             </nav>
 
-            {/* Bottom Centered Socials Row (matching reference screenshot) */}
+            {/* Bottom Centered Socials Row */}
             <div className="pb-8 pt-4 text-center">
               <div className="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-display text-xs font-semibold uppercase tracking-[0.14em] text-paper/80 sm:text-sm">
                 {MENU_SOCIALS.map((social, idx) => (

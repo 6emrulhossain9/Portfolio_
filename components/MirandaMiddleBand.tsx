@@ -44,7 +44,7 @@ export function MirandaMiddleBand() {
       {/* 1:1 Miranda Interactive Overlapping Paper Card Deck (hover fans cards apart) */}
       <section
         aria-label="Highlights and reference deck"
-        className="border-b border-ink/30 py-12 sm:py-16"
+        className="py-12 sm:py-16"
       >
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
           {/* Desktop Overlapping Sliding Fan Deck */}
